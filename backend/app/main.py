@@ -5,6 +5,8 @@ import structlog
 
 from app.core.config import settings
 from app.api.v1.router import api_router
+from app.database.models import Base
+from app.database.session import engine
 
 logger = structlog.get_logger()
 
@@ -12,6 +14,9 @@ logger = structlog.get_logger()
 async def lifespan(app: FastAPI):
     # Startup
     logger.info("Starting up...")
+    # 创建数据库表
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
     yield
     # Shutdown
     logger.info("Shutting down...")
