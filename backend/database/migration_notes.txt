@@ -1,0 +1,12 @@
+# Alembic 迁移脚本生成命令
+# 1. 初始化 alembic
+# alembic init alembic
+
+# 2. 创建迁移
+# alembic revision --autogenerate -m "initial migration"
+
+# 3. 执行迁移
+# alembic upgrade head
+
+# 4. 回滚
+# alembic downgrade -1
